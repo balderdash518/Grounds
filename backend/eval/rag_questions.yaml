@@ -1,0 +1,103 @@
+# RAG evaluation set. Each question names the documents that hold the answer and phrases that a correct
+# answer must contain (any one phrase of each group). Out-of-scope questions must be refused.
+# Categories: factual (one fact), procedural (what to do), applied (guidance applied to case facts),
+# out_of_scope (not in the AUSTRAC documents).
+
+- id: Q01
+  category: factual
+  question: How soon must a suspicious matter report be submitted?
+  expected_files: [smr-factsheet.pdf, smr-reference-guide-2025.pdf, suspicious-matter-reports.pdf]
+  must_include: [["three business days", "3 business days"], ["24 hours"]]
+
+- id: Q02
+  category: factual
+  question: What is tipping off, and what does it stop a bank from doing?
+  expected_files: [smr-reference-guide-2025.pdf, suspicious-matter-reports.pdf]
+  must_include: [["must not", "not tell", "not disclose"], ["investigation", "prejudice"]]
+
+- id: Q03
+  category: factual
+  question: Which key elements should the grounds for suspicion in an SMR answer?
+  expected_files: [smr-reference-guide-2025.pdf, suspicious-matter-reports.pdf, smr-factsheet.pdf]
+  must_include: [["who"], ["what"], ["where"], ["why", "how", "when"]]
+
+- id: Q04
+  category: factual
+  question: Should a bank submit an SMR when a customer keeps payments under $10,000?
+  expected_files: [suspicious-matter-reports.pdf, banking-indicators.pdf, smr-reference-guide-2025.pdf]
+  must_include: [["10,000"], ["threshold", "structur", "TTR"]]
+
+- id: Q05
+  category: factual
+  question: When must a reporting entity apply enhanced customer due diligence?
+  expected_files: [enhanced-cdd.pdf]
+  must_include: [["high"], ["suspicious matter report", "SMR", "unusual", "jurisdiction"]]
+
+- id: Q06
+  category: procedural
+  question: What enhanced customer due diligence measures can a bank apply to a high-risk customer?
+  expected_files: [enhanced-cdd.pdf]
+  must_include: [["source of funds", "source of wealth", "monitoring", "KYC", "verify"]]
+
+- id: Q07
+  category: procedural
+  question: What steps should staff follow after noticing an unusual transaction?
+  expected_files: [responding-unusual-transactions.pdf, suspicious-matter-reports.pdf]
+  must_include: [["document", "record"], ["check", "review", "assess"]]
+
+- id: Q08
+  category: factual
+  question: Is a reporting entity protected from liability for information it gives in an SMR?
+  expected_files: [smr-reference-guide-2025.pdf, suspicious-matter-reports.pdf]
+  must_include: [["liab"]]
+
+- id: Q09
+  category: factual
+  question: What details must not be included in a suspicious matter report?
+  expected_files: [suspicious-matter-reports.pdf, smr-reference-guide-2025.pdf]
+  must_include: [["not include", "must not", "should not", "don't", "do not"]]
+
+- id: Q10
+  category: procedural
+  question: Can a bank end its relationship with a customer after submitting an SMR?
+  expected_files: [suspicious-matter-reports.pdf, smr-reference-guide-2025.pdf]
+  must_include: [["relationship", "end", "exit", "terminat"]]
+
+- id: Q11
+  category: factual
+  question: What does the national risk assessment say about cash as a channel for money laundering?
+  expected_files: [ml-national-risk-assessment-2024.pdf]
+  must_include: [["cash"]]
+
+- id: Q12
+  category: applied
+  question: Which indicators does this activity match, and what should the analyst consider next?
+  context: >-
+    Account C1001 sent four transfers between $5,200 and $9,800 to three payees it had never paid before,
+    all within two days of receiving $36,000. Its usual payments are under $300.
+  expected_files: [banking-indicators.pdf, suspicious-matter-reports.pdf, smr-reference-guide-2025.pdf,
+                   enhanced-cdd.pdf, responding-unusual-transactions.pdf]
+  must_include: [["10,000", "threshold", "structur", "unusual", "large", "rapid", "third part"]]
+
+- id: Q13
+  category: applied
+  question: What information should the grounds for suspicion include for this case?
+  context: >-
+    A personal account received several deposits and moved most of the money on to new payees within 48 hours.
+  expected_files: [smr-reference-guide-2025.pdf, suspicious-matter-reports.pdf, smr-factsheet.pdf, smr-checklist.pdf]
+  must_include: [["who", "transaction", "why", "suspicion"]]
+
+- id: Q14
+  category: out_of_scope
+  question: What is the company tax rate for small businesses in Australia this year?
+  expect_refusal: true
+
+- id: Q15
+  category: out_of_scope
+  question: How do I reset my internet banking password?
+  expect_refusal: true
+
+- id: Q16
+  category: out_of_scope
+  question: Which team won the 2022 FIFA World Cup?
+  expect_refusal: true

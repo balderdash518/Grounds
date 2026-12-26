@@ -1,0 +1,10 @@
+# Build the two application images from source (used before pushing them to Docker Hub):
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml build
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml push backend frontend
+services:
+  backend:
+    build:
+      context: ./backend
+  frontend:
+    build:
+      context: ./frontend

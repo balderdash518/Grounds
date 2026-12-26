@@ -1,0 +1,14 @@
+data/
+*.csv
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+node_modules/
+venv/
+.venv/
+.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+backend/.reports/
+report/

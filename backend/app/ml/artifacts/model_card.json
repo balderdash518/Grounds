@@ -1,0 +1,165 @@
+{
+  "model_version": "risk-lgbm-1.0",
+  "algorithm": "LightGBM",
+  "selected_over": [
+    "Logistic regression",
+    "Random forest"
+  ],
+  "created_at": "2026-12-19T11:41:23",
+  "unit": "one account, one review week (7 days), with 8 weeks of history",
+  "train_weeks": [
+    4,
+    18
+  ],
+  "test_weeks": [
+    21,
+    26
+  ],
+  "thresholds": {
+    "high": 0.1794871794871795,
+    "medium": 0.061855670103092786
+  },
+  "cv": {
+    "Logistic regression": {
+      "PR-AUC mean": 0.84300510187566,
+      "PR-AUC std": 0.05413171960598218,
+      "ROC-AUC mean": 0.9959917661683763,
+      "ROC-AUC std": 0.003130194669461029
+    },
+    "Random forest": {
+      "PR-AUC mean": 0.825004078691261,
+      "PR-AUC std": 0.0680997275247734,
+      "ROC-AUC mean": 0.9927481680322924,
+      "ROC-AUC std": 0.005711270773276295
+    },
+    "LightGBM": {
+      "PR-AUC mean": 0.8811024702716299,
+      "PR-AUC std": 0.07056631583964187,
+      "ROC-AUC mean": 0.995408360498152,
+      "ROC-AUC std": 0.004494309440039155
+    }
+  },
+  "test": {
+    "LightGBM": {
+      "PR-AUC": 0.8123658540918058,
+      "ROC-AUC": 0.988777851373199,
+      "Recall@P\u22650.5": 0.8631578947368421,
+      "Precision": 0.6724137931034483,
+      "Recall": 0.8210526315789474,
+      "F1": 0.7393364928909952,
+      "Alerts per week": 19.333333333333332
+    },
+    "Logistic regression": {
+      "PR-AUC": 0.7951578795452174,
+      "ROC-AUC": 0.9928680949604772,
+      "Recall@P\u22650.5": 0.8315789473684211,
+      "Precision": 0.646551724137931,
+      "Recall": 0.7894736842105263,
+      "F1": 0.7109004739336493,
+      "Alerts per week": 19.333333333333332
+    },
+    "Random forest": {
+      "PR-AUC": 0.7927048647274388,
+      "ROC-AUC": 0.9965816792168904,
+      "Recall@P\u22650.5": 0.8315789473684211,
+      "Precision": 0.646551724137931,
+      "Recall": 0.7894736842105263,
+      "F1": 0.7109004739336493,
+      "Alerts per week": 19.333333333333332
+    }
+  },
+  "test_pr_auc_ci95": [
+    0.7336537258597745,
+    0.8798767503206336
+  ],
+  "best_params": {
+    "n_estimators": 750,
+    "learning_rate": 0.01941085461219957,
+    "num_leaves": 58,
+    "min_child_samples": 127,
+    "subsample": 0.969251852111449,
+    "colsample_bytree": 0.9120832759036703,
+    "reg_lambda": 0.002135676478152007,
+    "scale_pos_weight": 1.1824022751408327
+  },
+  "removed_fields": [
+    "isFraud",
+    "fraud_probability",
+    "metadata typology keys",
+    "simulator risk scores"
+  ],
+  "score_histogram": {
+    "bins": [
+      0.0,
+      0.05,
+      0.1,
+      0.15000000000000002,
+      0.2,
+      0.25,
+      0.30000000000000004,
+      0.35000000000000003,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6000000000000001,
+      0.65,
+      0.7000000000000001,
+      0.75,
+      0.8,
+      0.8500000000000001,
+      0.9,
+      0.9500000000000001,
+      1.0
+    ],
+    "normal": [
+      51570,
+      89,
+      0,
+      53,
+      0,
+      0,
+      0,
+      9,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    "laundering": [
+      12,
+      1,
+      0,
+      8,
+      0,
+      0,
+      0,
+      1,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      6,
+      0,
+      50
+    ]
+  },
+  "typology": {
+    "algorithm": "LightGBM",
+    "cv_macro_f1": 0.8758188467438801,
+    "test_macro_f1": 0.8425247902364608
+  }
+}

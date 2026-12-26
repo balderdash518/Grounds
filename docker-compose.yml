@@ -1,0 +1,48 @@
+# Grounds: three containers. The application images are pulled from Docker Hub; nothing is built here.
+#   docker compose up -d        then open http://localhost:3000   (API docs: http://localhost:8000/docs)
+# Keys are read from .env (copy .env.example and fill in GEMINI_API_KEY; OPENROUTER_API_KEY is optional).
+name: grounds
+
+services:
+  mongodb:
+    # MongoDB with Atlas Search / $vectorSearch support, running locally
+    image: mongodb/mongodb-atlas-local:8.0
+    hostname: mongodb
+    # not published on the host; uncomment to inspect the data with MongoDB Compass
+    # ports: ["27017:27017"]
+    volumes:
+      - mongo-data:/data/db
+      - mongo-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/runner", "healthcheck"]
+      interval: 10s
+      timeout: 30s
+      start_period: 60s
+      retries: 12
+
+  backend:
+    image: ${DOCKERHUB_USER:-balderdash518}/grounds-backend:${GROUNDS_TAG:-1.0}
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/?directConnection=true
+      BACKEND_SELF_URL: http://localhost:8000
+      CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    image: ${DOCKERHUB_USER:-balderdash518}/grounds-frontend:${GROUNDS_TAG:-1.0}
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
+  mongo-config:
