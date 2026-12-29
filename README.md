@@ -60,7 +60,7 @@ No key is stored in an image or in the repository. Keys are read from `.env` at 
 
 All numbers come from the notebook and the evaluation scripts in this repository.
 
-**Risk model.** The unit of analysis is one account's review week, with 8 weeks of history. The data is split by time: train on weeks 4–18, leave a gap at weeks 19–20, and test once on weeks 21–26. The test set has 95 laundering account-weeks among 51,824.
+**Risk model.** The unit of analysis is one account's review week, with 8 weeks of history. The data is split by time: train on weeks 4–18, leave a gap at weeks 19–20, and test on weeks 21–26. The test set has 95 laundering account-weeks among 51,824.
 
 | Model (tuned with Optuna, 3 time-series folds) | CV PR-AUC | Test PR-AUC | Test ROC-AUC |
 |---|---|---|---|
